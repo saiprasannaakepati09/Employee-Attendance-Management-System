@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Attendance Management System</h1>
+        <p>Employee attendance dashboard</p>
+    </header>
+
+    <main>
+
+        <section class="summary">
+            <div class="card">
+                <h3>Total Employees</h3>
+                <p id="totalEmployees">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Present Today</h3>
+                <p id="presentCount">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Absent Today</h3>
+                <p id="absentCount">0</p>
+            </div>
+        </section>
+
+
+		<section class="mark-attendance">
+		    <h2>Mark Attendance</h2>
+
+		    <form id="attendanceForm">
+
+		        <label for="employeeSelect">Select Employee</label>
+		        <select id="employeeSelect" required>
+		            <option value="">Choose an employee</option>
+		        </select>
+
+		        <label for="attendanceStatus">Attendance Status</label>
+		        <select id="attendanceStatus" required>
+		            <option value="">Choose status</option>
+		            <option value="PRESENT">Present</option>
+		            <option value="ABSENT">Absent</option>
+		            <option value="LATE">Late</option>
+		        </select>
+
+		        <button type="submit">Mark Attendance</button>
+
+		        <p id="attendanceMessage"></p>
+
+		    </form>
+		</section>
+
+		<section class="add-employee">
+		    <h2>Add New Employee</h2>
+
+		    <form id="employeeForm">
+
+		        <label for="employeeName">Full Name</label>
+		        <input type="text" id="employeeName" required>
+
+		        <label for="employeeEmail">Email</label>
+		        <input type="email" id="employeeEmail" required>
+
+		        <label for="employeeDepartment">Department</label>
+		        <input type="text" id="employeeDepartment" required>
+
+		        <label for="employeeDesignation">Designation</label>
+		        <input type="text" id="employeeDesignation" required>
+
+		        <button type="submit">Add Employee</button>
+
+		        <p id="employeeMessage"></p>
+
+		    </form>
+		</section>
+
+        <section class="employees">
+            <h2>Employees</h2>
+
+            <table>
+                <thead>
+                    <tr>
+						<th>ID</th>
+						<th>Name</th>
+						<th>Department</th>
+						<th>Designation</th>
+						<th>Status</th>
+						<th>Actions</th>
+					</tr>
+                </thead>
+
+                <tbody id="employeeTable">
+                    <!-- Employee data will be loaded here -->
+                </tbody>
+            </table>
+        </section>
+		<section class="attendance-records">
+		    <h2>Attendance Records</h2>
+
+		    <div class="attendance-filter">
+		        <label for="attendanceDateFilter">Filter by date:</label>
+		        <input type="date" id="attendanceDateFilter">
+
+		        <button type="button" id="filterAttendanceBtn">
+		            Search
+		        </button>
+		    </div>
+
+		    <table>
+		        <thead>
+		            <tr>
+		                <th>Employee Name</th>
+		                <th>Attendance Date</th>
+		                <th>Status</th>
+		            </tr>
+		        </thead>
+
+		        <tbody id="attendanceTable">
+		        </tbody>
+		    </table>
+		</section>
+		<section class="attendance-report">
+		    <h2>Employee Attendance Report</h2>
+
+		    <table>
+				<thead>
+				    <tr>
+				        <th>Employee Name</th>
+				        <th>Present</th>
+				        <th>Absent</th>
+				        <th>Late</th>
+				    </tr>
+				</thead>
+
+		        <tbody id="attendanceReportTable">
+		        </tbody>
+		    </table>
+		</section>
+    </main>
+	<script src="script.js"></script>
+</body>
+</html>
