@@ -39,4 +39,4 @@ The application follows a layered architecture:
 6. Open the application in your browser.
 
 ## Author
-Your Name
+A Sai Prasanna
